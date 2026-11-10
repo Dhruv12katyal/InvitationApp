@@ -6,7 +6,6 @@ import { HeroComponent } from './components/hero/hero.component';
 import { InvitationCardComponent } from './components/invitation-card/invitation-card.component';
 import { CoupleComponent } from './components/couple/couple.component';
 import { EventsComponent } from './components/events/events.component';
-import { RsvpComponent } from './components/rsvp/rsvp.component';
 import { FooterComponent } from './components/footer/footer.component';
 
 @Component({
