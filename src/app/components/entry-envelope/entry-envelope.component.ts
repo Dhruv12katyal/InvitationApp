@@ -1,5 +1,4 @@
 import { Component, inject, signal, output, ElementRef, viewChild, AfterViewInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { AudioService } from '../../services/audio.service';
 import confetti from 'canvas-confetti';
 import gsap from 'gsap';
@@ -7,7 +6,7 @@ import gsap from 'gsap';
 @Component({
   selector: 'app-entry-envelope',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './entry-envelope.component.html',
   styleUrl: './entry-envelope.component.css'
 })

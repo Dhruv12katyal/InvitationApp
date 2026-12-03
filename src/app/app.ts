@@ -1,5 +1,4 @@
 import { Component, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { EntryEnvelopeComponent } from './components/entry-envelope/entry-envelope.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { HeroComponent } from './components/hero/hero.component';
@@ -12,14 +11,12 @@ import { FooterComponent } from './components/footer/footer.component';
   selector: 'app-root',
   standalone: true,
   imports: [
-    CommonModule,
     EntryEnvelopeComponent,
     NavbarComponent,
     HeroComponent,
     InvitationCardComponent,
     CoupleComponent,
     EventsComponent,
-    // RsvpComponent,
     FooterComponent
   ],
   templateUrl: './app.html',

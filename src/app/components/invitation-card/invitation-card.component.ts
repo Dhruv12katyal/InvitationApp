@@ -1,19 +1,15 @@
 import { Component, ElementRef, viewChild, AfterViewInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import confetti from 'canvas-confetti';
-import gsap from 'gsap';
 
 @Component({
   selector: 'app-invitation-card',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './invitation-card.component.html',
   styleUrl: './invitation-card.component.css'
 })
 export class InvitationCardComponent implements AfterViewInit, OnDestroy {
   readonly letterRef = viewChild<ElementRef<HTMLElement>>('letter');
-  readonly topBouquetRef = viewChild<ElementRef<HTMLElement>>('topBouquet');
-  readonly bottomBouquetRef = viewChild<ElementRef<HTMLElement>>('bottomBouquet');
 
   private observer?: IntersectionObserver;
   private hasTriggeredConfetti = false;

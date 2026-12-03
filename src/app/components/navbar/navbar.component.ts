@@ -1,5 +1,4 @@
 import { Component, inject, signal, OnInit, OnDestroy, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { AudioService } from '../../services/audio.service';
 import confetti from 'canvas-confetti';
 
@@ -15,7 +14,7 @@ interface NavItem {
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css'
 })

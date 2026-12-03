@@ -1,11 +1,9 @@
 import { Component, OnInit, OnDestroy, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import confetti from 'canvas-confetti';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.css'
 })
@@ -55,18 +53,6 @@ export class HeroComponent implements OnInit, OnDestroy {
       hours: hours < 10 ? '0' + hours : '' + hours,
       minutes: minutes < 10 ? '0' + minutes : '' + minutes,
       seconds: seconds < 10 ? '0' + seconds : '' + seconds
-    });
-  }
-
-  triggerFlowerShower(): void {
-    confetti({
-      particleCount: 60,
-      spread: 80,
-      origin: { y: 0.6 },
-      colors: ['#660033', '#8A0D4B', '#D4AF37', '#FAF9F8', '#F9EBF1'],
-      shapes: ['circle'],
-      scalar: 1.4,
-      drift: 0.15
     });
   }
 }

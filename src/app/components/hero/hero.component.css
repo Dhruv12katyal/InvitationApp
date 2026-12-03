@@ -107,6 +107,15 @@
   margin-bottom: 2px;
 }
 
+.ancestors-names {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--maroon-royal);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+
 .honor-sub {
   font-size: 1.08rem;
   font-family: var(--font-serif);
@@ -126,6 +135,16 @@
   font-weight: 400;
   letter-spacing: 0.5px;
   line-height: 1.1;
+}
+
+.couple-grandson-tag {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--gold-dark);
+  font-weight: 500;
+  margin-top: 2px;
+  margin-bottom: 4px;
 }
 
 .wedding-knot {

@@ -1,17 +1,18 @@
 /* ==========================================================================
-   Royal Celebrations & Itinerary - Modern Luxury Editorial Style
+   Royal Celebrations & Itinerary - Modern Alternating Timeline
    ========================================================================== */
 
 .events-section {
-  background: radial-gradient(circle at 50% 20%, #FAF8F6 0%, #F5EEEF 55%, #EBE4E7 100%);
-  padding: 34px 16px 28px;
+  background: linear-gradient(180deg, #FCF9F4 0%, #FAF5ED 55%, #FBF8F3 100%);
+  padding: 72px 24px 80px;
   position: relative;
+  overflow: hidden;
 }
 
 .section-header {
   text-align: center;
-  max-width: 680px;
-  margin: 0 auto 20px;
+  max-width: 660px;
+  margin: 0 auto 56px;
 }
 
 .section-title {
@@ -19,7 +20,7 @@
   font-size: clamp(2.8rem, 7vw, 4.2rem);
   font-weight: 400;
   letter-spacing: 0.5px;
-  margin: 6px 0 6px;
+  margin: 6px 0 8px;
   line-height: 1.15;
   color: var(--burgundy-primary);
 }
@@ -31,265 +32,388 @@
   color: var(--text-muted);
 }
 
-/* 3-Column Luxury Cards Grid */
-.events-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-  max-width: 1140px;
-  margin: 0 auto 12px;
-  align-items: stretch;
-}
-
-@media (min-width: 768px) {
-  .events-grid {
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-    gap: 22px;
-  }
-}
-
-/* Luxury Event Card */
-.event-card {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  border-radius: 20px;
-  border: 1px solid rgba(197, 155, 39, 0.32);
-  box-shadow: 0 8px 24px rgba(102, 0, 51, 0.05), 0 2px 6px rgba(0, 0, 0, 0.03);
+/* Timeline Track Container */
+.timeline-wrapper {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px 0 24px;
 }
 
-.event-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(197, 155, 39, 0.58);
-  box-shadow: 0 16px 36px rgba(102, 0, 51, 0.12), 0 0 18px rgba(197, 155, 39, 0.18);
+/* Central Vertical Gold Spine */
+.timeline-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%) scaleY(1);
+  transform-origin: top center;
+  background: linear-gradient(
+    180deg,
+    rgba(197, 155, 39, 0.15) 0%,
+    rgba(197, 155, 39, 0.65) 15%,
+    rgba(197, 155, 39, 0.65) 85%,
+    rgba(197, 155, 39, 0.15) 100%
+  );
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Delicate Top Accent Hairline */
-.card-accent-bar {
-  height: 3.5px;
-  width: 100%;
+.timeline-wrapper.anim-enabled:not(.in-view) .timeline-spine {
+  transform: translateX(-50%) scaleY(0);
 }
 
-.mehendi-theme .card-accent-bar {
-  background: linear-gradient(90deg, transparent, #295B30 25%, #C59B27 75%, transparent);
+.timeline-wrapper.anim-enabled.in-view .timeline-spine {
+  transform: translateX(-50%) scaleY(1);
 }
 
-.haldi-theme .card-accent-bar {
-  background: linear-gradient(90deg, transparent, #D98200 25%, #E5C358 75%, transparent);
+/* Timeline Row Item */
+.timeline-item {
+  position: relative;
+  width: 50%;
+  padding-bottom: 44px;
+  box-sizing: border-box;
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.wedding-theme .card-accent-bar {
-  background: linear-gradient(90deg, transparent, #660033 25%, #C59B27 75%, transparent);
+.timeline-item:last-child {
+  padding-bottom: 0;
 }
 
-/* Card Top Bar */
-.card-top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 13px 18px 6px;
+.timeline-left {
+  left: 0;
+  padding-right: 44px;
 }
 
-.ritual-pill {
-  font-family: var(--font-heading-clean);
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  padding: 3px 10px;
-  border-radius: 20px;
-  background: rgba(197, 155, 39, 0.09);
-  color: var(--gold-dark);
-  border: 1px solid rgba(197, 155, 39, 0.28);
+.timeline-right {
+  left: 50%;
+  padding-left: 44px;
 }
 
-.ritual-pill.highlight-pill {
-  background: rgba(102, 0, 51, 0.08);
-  color: var(--burgundy-primary);
-  border-color: rgba(102, 0, 51, 0.25);
+.timeline-wrapper.anim-enabled .timeline-left:not(.in-view) {
+  opacity: 0;
+  transform: translateX(-28px);
 }
 
-.dress-code-tag {
-  font-family: var(--font-heading-clean);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #5D3E4E;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+.timeline-wrapper.anim-enabled .timeline-right:not(.in-view) {
+  opacity: 0;
+  transform: translateX(28px);
 }
 
-.dress-sparkle {
-  color: var(--gold-primary);
-  font-size: 0.65rem;
+.timeline-wrapper.anim-enabled .timeline-item.in-view {
+  opacity: 1;
+  transform: translateX(0);
 }
 
-/* Card Main Content */
-.card-main-content {
-  padding: 6px 18px 14px;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  text-align: center;
-}
-
-.ceremony-emblem {
-  width: 44px;
-  height: 44px;
-  margin: 2px auto 8px;
+/* Center Node Circle */
+.timeline-node {
+  position: absolute;
+  top: 34px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #FFFDF8 0%, #F8F2E7 100%);
-  border: 1.5px solid rgba(197, 155, 39, 0.38);
+  background: #FCF9F4;
+  border: 2px solid #C59B27;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(197, 155, 39, 0.16);
-  transition: transform 0.3s ease;
+  z-index: 2;
+  box-shadow: 0 0 0 4px rgba(252, 249, 244, 0.9);
+  transform: scale(1);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
 }
 
-.event-card:hover .ceremony-emblem {
-  transform: scale(1.08);
+.timeline-wrapper.anim-enabled .timeline-item:not(.in-view) .timeline-node {
+  transform: scale(0.5);
 }
 
-.ceremony-icon {
-  font-size: 1.3rem;
-  line-height: 1;
+.timeline-wrapper.anim-enabled .timeline-item.in-view .timeline-node {
+  transform: scale(1);
+}
+
+.timeline-left .timeline-node {
+  right: -8px;
+}
+
+.timeline-right .timeline-node {
+  left: -8px;
+}
+
+.node-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #A67B28;
+}
+
+/* Clean Minimalist Editorial Card */
+.timeline-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 16px;
+  padding: 24px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow:
+    0 10px 30px rgba(130, 95, 45, 0.06),
+    0 2px 8px rgba(0, 0, 0, 0.02);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.timeline-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(197, 155, 39, 0.55);
+  box-shadow:
+    0 16px 38px rgba(102, 0, 51, 0.08),
+    0 4px 12px rgba(197, 155, 39, 0.12);
+}
+
+.timeline-left .card-details {
+  text-align: right;
+  flex: 1;
+}
+
+.timeline-right .card-details {
+  text-align: left;
+  flex: 1;
 }
 
 .event-name {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.55rem;
-  font-weight: 600;
+  font-size: 1.48rem;
+  font-weight: 500;
   color: var(--burgundy-primary);
-  margin-bottom: 3px;
-  letter-spacing: 0.3px;
+  margin: 0 0 8px;
   line-height: 1.2;
+  letter-spacing: 0.2px;
 }
 
-.event-tagline {
-  font-family: var(--font-serif);
-  font-size: 0.88rem;
-  font-style: italic;
-  color: #7A5B69;
-  margin-bottom: 14px;
-}
-
-/* Sleek Date & Time Showcase */
-.schedule-showcase {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: #FAF7F5;
-  border: 1px solid rgba(197, 155, 39, 0.22);
-  border-radius: 14px;
-  padding: 10px 12px;
-  margin-bottom: 12px;
-  text-align: left;
-}
-
-.date-chip {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 52px;
-  width: 52px;
-  padding: 6px 2px;
-  background: linear-gradient(135deg, var(--burgundy-primary) 0%, var(--burgundy-deep) 100%);
-  color: #FFFDF9;
-  border-radius: 10px;
-  border: 1px solid var(--gold-border);
-  box-shadow: 0 3px 10px rgba(102, 0, 51, 0.22);
-  flex-shrink: 0;
-}
-
-.chip-month {
-  font-size: 0.62rem;
+.date-time-pill {
+  display: inline-block;
+  background: #F7EFE1;
+  color: #8C6324;
   font-family: var(--font-heading-clean);
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 1px;
-  color: var(--gold-shimmer);
   text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
 }
 
-.chip-day {
-  font-size: 1.32rem;
-  font-family: var(--font-title);
-  font-weight: 700;
-  line-height: 1.05;
-  margin: 1px 0;
-  color: #FFFDF9;
+.event-subtime {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: #6B535D;
+  margin: 0 0 8px;
+  line-height: 1.4;
 }
 
-.chip-year {
-  font-size: 0.58rem;
-  letter-spacing: 0.5px;
+.event-location {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-heading-clean);
+  font-size: 0.78rem;
+  color: #6E6259;
+  margin: 0 0 12px;
+}
+
+.timeline-left .event-location {
+  justify-content: flex-end;
+}
+
+.timeline-right .event-location {
+  justify-content: flex-start;
+}
+
+.loc-pin {
+  font-size: 0.8rem;
   opacity: 0.85;
 }
 
-.time-venue-info {
+/* Action Links (Directions & Calendar) */
+.card-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.timeline-left .card-links {
+  justify-content: flex-end;
+}
+
+.timeline-right .card-links {
+  justify-content: flex-start;
+}
+
+.action-link {
+  font-family: var(--font-heading-clean);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #9A6E2A;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.action-link:hover {
+  color: var(--burgundy-primary);
+}
+
+.link-arrow {
+  font-size: 0.9rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.action-link:hover .link-arrow {
+  transform: translateX(2px);
+}
+
+.link-sep {
+  color: rgba(154, 110, 42, 0.4);
+  font-size: 0.75rem;
+}
+
+/* Event Illustration / Photo */
+.card-art-medallion {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-mask-image: radial-gradient(circle, #000 45%, rgba(0, 0, 0, 0.55) 72%, transparent 96%);
+  mask-image: radial-gradient(circle, #000 45%, rgba(0, 0, 0, 0.55) 72%, transparent 96%);
+  transition: transform 0.35s ease;
+}
+
+.timeline-card:hover .card-art-medallion {
+  transform: scale(1.06);
+}
+
+.medallion-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  display: block;
+}
+
+/* Compact Venue Maps Section */
+.venue-maps-section {
+  max-width: 900px;
+  margin: 56px auto 0;
+  padding-top: 40px;
+  border-top: 1px solid rgba(197, 155, 39, 0.22);
+}
+
+.maps-section-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.maps-eyebrow {
+  display: block;
+  font-family: var(--font-heading-clean);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #9A6E2A;
+  margin-bottom: 4px;
+}
+
+.maps-heading {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+  color: var(--burgundy-primary);
+  margin: 0;
+}
+
+.venue-maps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.venue-map-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(130, 95, 45, 0.06);
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  flex: 1;
-  min-width: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.schedule-row {
+.venue-map-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(102, 0, 51, 0.08);
+}
+
+.venue-map-header {
+  padding: 14px 18px;
   display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  font-size: 0.84rem;
-  color: var(--text-dark);
-  line-height: 1.35;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.info-icon {
-  font-size: 0.95rem;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-.venue-name {
-  display: block;
+.map-venue-title {
   font-family: var(--font-serif);
-  font-size: 0.96rem;
+  font-size: 1.15rem;
   font-weight: 600;
   color: var(--burgundy-primary);
-  line-height: 1.2;
+  margin: 0 0 2px;
 }
 
-.venue-city {
-  display: block;
+.map-venue-sub {
+  font-family: var(--font-heading-clean);
   font-size: 0.74rem;
-  color: var(--text-muted);
-  font-style: normal;
+  color: #6E6259;
+  margin: 0;
 }
 
-/* Venue Location Capsule */
-.venue-location-capsule {
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid rgba(197, 155, 39, 0.28);
-  background: #FAF9F7;
-  display: flex;
-  flex-direction: column;
-  margin-top: auto;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+.map-venue-badge {
+  background: #F7EFE1;
+  color: #8C6324;
+  font-family: var(--font-heading-clean);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
 }
 
-.map-window {
-  position: relative;
-  height: 108px;
+.venue-map-frame {
+  height: 155px;
   width: 100%;
-  overflow: hidden;
   background: #EDEAE5;
+  border-top: 1px solid rgba(212, 175, 55, 0.16);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.16);
 }
 
 .venue-map-iframe {
@@ -297,215 +421,145 @@
   height: 100%;
   border: 0;
   display: block;
-  filter: contrast(1.02) saturate(1.05);
 }
 
-.map-glass-badge {
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(6px);
-  border: 1px solid var(--gold-border);
-  border-radius: 20px;
-  padding: 2px 8px;
-  font-size: 0.66rem;
-  font-weight: 700;
-  color: var(--burgundy-primary);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  pointer-events: none;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-}
-
-.map-pulse {
-  font-size: 0.75rem;
-  animation: mapPinPulse 2.2s infinite ease-in-out;
-}
-
-@keyframes mapPinPulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.22); }
-}
-
-.btn-maps-nav {
+.venue-map-link {
+  padding: 11px 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 8px 12px;
-  background: #FFFFFF;
-  color: var(--burgundy-primary);
   font-family: var(--font-heading-clean);
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.4px;
+  letter-spacing: 1px;
+  color: #9A6E2A;
   text-decoration: none;
-  border-top: 1px solid rgba(197, 155, 39, 0.2);
-  transition: all 0.25s ease;
+  background: #FCF9F4;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.btn-maps-nav:hover {
+.venue-map-link:hover {
   background: var(--burgundy-primary);
   color: #FFFDF9;
 }
 
-.arrow-glyph {
-  font-size: 0.88rem;
-  transition: transform 0.2s ease;
-}
+/* Mobile Responsive Alternating Timeline */
+@media (max-width: 768px) {
+  .venue-maps-section {
+    margin-top: 40px;
+    padding-top: 32px;
+  }
 
-.btn-maps-nav:hover .arrow-glyph {
-  transform: translate(2px, -2px);
-}
+  .venue-maps-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
 
-/* Home Capsule (Symmetric to Map Capsule for Haldi) */
-.home-capsule {
-  height: 144px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 12px 16px;
-  background: linear-gradient(135deg, #FFFDF8 0%, #FDF7EC 100%);
-  border: 1px dashed rgba(197, 155, 39, 0.45);
-  border-radius: 14px;
-  box-sizing: border-box;
-}
-
-.home-crest-icon {
-  font-size: 1.5rem;
-  margin-bottom: 2px;
-}
-
-.home-title {
-  font-family: var(--font-serif);
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: var(--maroon-royal);
-  margin-bottom: 3px;
-}
-
-.home-desc {
-  font-size: 0.77rem;
-  color: #6E5742;
-  line-height: 1.35;
-  margin: 0 0 6px;
-}
-
-.home-status-tag {
-  background: rgba(197, 155, 39, 0.12);
-  border: 1px solid rgba(197, 155, 39, 0.25);
-  border-radius: 20px;
-  padding: 2px 10px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--gold-dark);
-}
-
-/* Card Footer: Calendar Actions */
-.card-footer-actions {
-  padding: 10px 18px 13px;
-  border-top: 1px solid rgba(197, 155, 39, 0.16);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.cal-sync-label {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  font-family: var(--font-heading-clean);
-  font-weight: 600;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-}
-
-.cal-action-pills {
-  display: flex;
-  gap: 6px;
-}
-
-.cal-pill {
-  font-family: var(--font-heading-clean);
-  font-size: 0.76rem;
-  font-weight: 600;
-  padding: 5px 13px;
-  border-radius: 20px;
-  border: 1px solid rgba(197, 155, 39, 0.38);
-  background: #FFFFFF;
-  color: var(--burgundy-primary);
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-}
-
-.cal-pill:hover {
-  background: var(--gold-surface);
-  border-color: var(--gold-primary);
-  color: #3B001D;
-  transform: translateY(-1px);
-  box-shadow: 0 2px 6px rgba(197, 155, 39, 0.2);
-}
-
-/* Sleek Guest Navigation Tip */
-.guest-itinerary-tip {
-  margin: 16px auto 0;
-  max-width: 680px;
-  text-align: center;
-  font-size: 0.82rem;
-  color: #6E535E;
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(197, 155, 39, 0.25);
-  border-radius: 24px;
-  padding: 7px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  backdrop-filter: blur(4px);
-  box-shadow: 0 2px 8px rgba(102, 0, 51, 0.04);
-}
-
-.tip-gem {
-  color: var(--gold-dark);
-  font-size: 0.85rem;
-}
-
-/* Mobile Adjustments */
-@media (max-width: 600px) {
   .events-section {
-    padding: 26px 12px 22px;
+    padding: 44px 8px 52px;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .timeline-item {
+    padding-bottom: 24px;
+  }
+
+  .timeline-left {
+    padding-right: 14px;
+  }
+
+  .timeline-right {
+    padding-left: 14px;
+  }
+
+  .timeline-node {
+    top: 24px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .timeline-left .timeline-node {
+    right: -7px;
+  }
+
+  .timeline-right .timeline-node {
+    left: -7px;
+  }
+
+  .timeline-card {
+    padding: 12px 10px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+
+  .timeline-left .timeline-card {
+    flex-direction: column-reverse;
+  }
+
+  .timeline-right .timeline-card {
+    flex-direction: column;
+  }
+
+  .timeline-left .card-details,
+  .timeline-right .card-details {
+    text-align: center;
+    width: 100%;
+  }
+
+  .timeline-left .event-location,
+  .timeline-right .event-location,
+  .timeline-left .card-links,
+  .timeline-right .card-links {
+    justify-content: center;
+  }
+
+  .card-art-medallion {
+    width: 68px;
+    height: 68px;
   }
 
   .event-name {
-    font-size: 1.45rem;
+    font-size: 1.08rem;
+    margin-bottom: 6px;
   }
 
-  .schedule-showcase {
-    padding: 8px 10px;
-    gap: 10px;
+  .date-time-pill {
+    font-size: 0.6rem;
+    padding: 3px 8px;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
   }
 
-  .date-chip {
-    min-width: 48px;
-    width: 48px;
-    padding: 4px 2px;
+  .event-subtime {
+    font-size: 0.74rem;
+    margin-bottom: 6px;
   }
 
-  .chip-day {
-    font-size: 1.2rem;
+  .event-location {
+    font-size: 0.68rem;
+    margin-bottom: 8px;
   }
 
-  .guest-itinerary-tip {
-    font-size: 0.78rem;
-    padding: 6px 12px;
+  .action-link {
+    font-size: 0.62rem;
+    letter-spacing: 0.7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-spine,
+  .timeline-item,
+  .timeline-node {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .timeline-spine {
+    transform: translateX(-50%) scaleY(1);
   }
 }
